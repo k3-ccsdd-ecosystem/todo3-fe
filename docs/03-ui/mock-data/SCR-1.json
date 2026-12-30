@@ -23,6 +23,9 @@
         { "todoTitle": "部屋を掃除する", "done": false }
       ]
     },
+    "完了のタスクが 1 件ある": {
+      "todos": [{ "todoTitle": "牛乳を買う", "done": true }]
+    },
     "タスクが 2 件ある": {
       "todos": [
         { "todoTitle": "牛乳を買う", "done": false },
