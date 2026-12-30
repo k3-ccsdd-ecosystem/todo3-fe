@@ -1,0 +1,77 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "$description": "画面の背景",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0784, 0.1255, 0.1020],
+        "hex": "#14201a"
+      }
+    },
+    "text": {
+      "$description": "本文の文字",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9098, 0.9255, 0.9137],
+        "hex": "#e8ece9"
+      }
+    },
+    "text-subtle": {
+      "$description": "補足の文字",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6627, 0.7137, 0.6824],
+        "hex": "#a9b6ae"
+      }
+    },
+    "primary": {
+      "$description": "主な操作の色",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2471, 0.6275, 0.4157],
+        "hex": "#3fa06a"
+      }
+    },
+    "on-primary": {
+      "$description": "主な操作の色の上の文字",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0471, 0.0902, 0.0667],
+        "hex": "#0c1711"
+      }
+    },
+    "danger": {
+      "$description": "注意の色（注意を要する操作の背景と、違反時の表示の文字）",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9098, 0.4627, 0.4157],
+        "hex": "#e8766a"
+      }
+    },
+    "on-danger": {
+      "$description": "注意の色の上の文字",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0784, 0.0392, 0.0314],
+        "hex": "#140a08"
+      }
+    },
+    "border": {
+      "$description": "境界（入力と一覧の行などの部品の境界）",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4078, 0.4824, 0.4392],
+        "hex": "#687b70"
+      }
+    },
+    "focus": {
+      "$description": "フォーカスの枠",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2471, 0.6275, 0.4157],
+        "hex": "#3fa06a"
+      }
+    }
+  }
+}

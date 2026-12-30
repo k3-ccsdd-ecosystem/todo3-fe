@@ -1,0 +1,36 @@
+{
+  "screen": "SCR-1",
+  "sources": ["docs/03-ui/screens/SCR-1.md"],
+  "states": {
+    "タスクが 1 件も無い": {
+      "todos": []
+    },
+    "タスクを 2 件追加している": {
+      "todos": [
+        { "todoTitle": "牛乳を買う", "done": false },
+        { "todoTitle": "部屋を掃除する", "done": false }
+      ]
+    },
+    "タスクが 1 件ある": {
+      "todos": [{ "todoTitle": "牛乳を買う", "done": false }]
+    },
+    "未完了のタスクが 1 件ある": {
+      "todos": [{ "todoTitle": "牛乳を買う", "done": false }]
+    },
+    "未完了のタスクが 2 件ある": {
+      "todos": [
+        { "todoTitle": "牛乳を買う", "done": false },
+        { "todoTitle": "部屋を掃除する", "done": false }
+      ]
+    },
+    "完了のタスクが 1 件ある": {
+      "todos": [{ "todoTitle": "牛乳を買う", "done": true }]
+    },
+    "タスクが 2 件ある": {
+      "todos": [
+        { "todoTitle": "牛乳を買う", "done": false },
+        { "todoTitle": "部屋を掃除する", "done": false }
+      ]
+    }
+  }
+}

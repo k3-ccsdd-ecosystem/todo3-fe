@@ -1,0 +1,144 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "$description": "画面の背景",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      }
+    },
+    "text": {
+      "$description": "本文の文字",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0784, 0.1373, 0.1098],
+        "hex": "#14231c"
+      }
+    },
+    "text-subtle": {
+      "$description": "補足の文字",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.3176, 0.3882, 0.3529],
+        "hex": "#51635a"
+      }
+    },
+    "primary": {
+      "$description": "主な操作の色",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0588, 0.3647, 0.2314],
+        "hex": "#0f5d3b"
+      }
+    },
+    "on-primary": {
+      "$description": "主な操作の色の上の文字",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      }
+    },
+    "danger": {
+      "$description": "注意の色（注意を要する操作の背景と、違反時の表示の文字）",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6902, 0.1412, 0.0902],
+        "hex": "#b02417"
+      }
+    },
+    "on-danger": {
+      "$description": "注意の色の上の文字",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      }
+    },
+    "border": {
+      "$description": "境界（入力と一覧の行などの部品の境界）",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4196, 0.4902, 0.4549],
+        "hex": "#6b7d74"
+      }
+    },
+    "focus": {
+      "$description": "フォーカスの枠",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0588, 0.3647, 0.2314],
+        "hex": "#0f5d3b"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "$description": "書体。値は書体の名前の配列（優先する順。最後に総称の名前）",
+      "$value": ["Arial", "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Meiryo", "sans-serif"]
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "文字の大きさ",
+      "body": {
+        "$description": "本文の文字の大きさ",
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "heading": {
+        "$description": "見出しの文字の大きさ",
+        "$value": {
+          "value": 1.375,
+          "unit": "rem"
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "余白の段階（xs が最も小さく、xl が最も大きい）",
+    "xs": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "角丸",
+    "$value": {
+      "value": 0.25,
+      "unit": "rem"
+    }
+  }
+}
