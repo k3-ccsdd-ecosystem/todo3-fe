@@ -1,6 +1,6 @@
 /**
  * openapi-typescript で生成した。直接編集せず、npm run generate:api で作り直す
- * 生成元: k3-ccsdd-ecosystem/todo3-be e9d7fd141e289f1fee9f4b8a42dc39a9e91e19c3 docs/04-api/openapi.yaml
+ * 生成元: k3-ccsdd-ecosystem/todo3-be 7e70a192e2672a68be3b3710a9e3d91b4704ba52 docs/04-api/openapi.yaml
  */
 
 export interface paths {
@@ -115,7 +115,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description タスクの一覧 */
+            /** @description タスクの一覧。タスクを作成した順（古いものが先、新しいものが末尾）で並ぶ */
             200: {
                 headers: {
                     [name: string]: unknown;
