@@ -1,0 +1,17 @@
+# 入力記録: 段階 6 FE 接続・結合
+
+## 固定する参照先
+
+| 入力 | リポジトリ | パス | コミット | 判定記録 | 参照する ID |
+|---|---|---|---|---|---|
+| 4-5 openapi.yaml | k3-ccsdd-ecosystem/todo3-be | `docs/04-api/openapi.yaml` | e9d7fd141e289f1fee9f4b8a42dc39a9e91e19c3 | GATE-4 | API-1, API-2, API-3, API-4 |
+| 5-4 実装済みコード | k3-ccsdd-ecosystem/todo3-be | `.` | e9d7fd141e289f1fee9f4b8a42dc39a9e91e19c3 | GATE-5 | なし |
+| 5-6 ローカル実行手順 | k3-ccsdd-ecosystem/todo3-be | `docs/05-backend/local-run.md` | e9d7fd141e289f1fee9f4b8a42dc39a9e91e19c3 | GATE-5 | なし |
+
+## 更新履歴
+
+| 日付 | 入力 | 旧コミット | 新コミット | 理由（Issue） |
+|---|---|---|---|---|
+| 2026-12-30 | 4-5 openapi.yaml | — | e9d7fd141e289f1fee9f4b8a42dc39a9e91e19c3 | 初回 |
+| 2026-12-30 | 5-4 実装済みコード | — | e9d7fd141e289f1fee9f4b8a42dc39a9e91e19c3 | 初回 |
+| 2026-12-30 | 5-6 ローカル実行手順 | — | e9d7fd141e289f1fee9f4b8a42dc39a9e91e19c3 | 初回 |
