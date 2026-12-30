@@ -36,8 +36,10 @@ type SCR1ViewProps = {
   listError?: string;
   /** 追加する操作の通信のエラー（追加する操作の近くに出す） */
   addError?: string;
-  /** 完了にする・削除する操作の通信のエラー（操作の近く、一覧の領域に出す） */
-  operationError?: string;
+  /** 完了にする操作の通信のエラー（完了にする操作の近く、一覧の領域に出す） */
+  toggleError?: string;
+  /** 削除する操作の通信のエラー（削除する操作の近く、一覧の領域に出す） */
+  deleteError?: string;
 };
 
 /** 表示データを受け取って画面を描く部分（モックと API で共通） */
@@ -48,7 +50,8 @@ function SCR1View({
   onDelete,
   listError,
   addError,
-  operationError,
+  toggleError,
+  deleteError,
 }: SCR1ViewProps) {
   return (
     <div
@@ -74,9 +77,14 @@ function SCR1View({
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: designVar("space.xs") }}>
           <TodoList todos={todos} onToggleDone={onToggleDone} onDelete={onDelete} />
-          {operationError ? (
+          {toggleError ? (
             <p role="alert" className={part("違反時の表示")} style={{ margin: 0 }}>
-              {operationError}
+              {toggleError}
+            </p>
+          ) : null}
+          {deleteError ? (
+            <p role="alert" className={part("違反時の表示")} style={{ margin: 0 }}>
+              {deleteError}
             </p>
           ) : null}
         </div>
@@ -118,7 +126,8 @@ function SCR1Api() {
   const [todos, setTodos] = useState<ApiTodo[]>([]);
   const [listError, setListError] = useState<string>();
   const [addError, setAddError] = useState<string>();
-  const [operationError, setOperationError] = useState<string>();
+  const [toggleError, setToggleError] = useState<string>();
+  const [deleteError, setDeleteError] = useState<string>();
 
   async function loadTodos() {
     const result = await request(() => client.GET("/todos"));
@@ -154,10 +163,10 @@ function SCR1Api() {
       client.PATCH("/todos/{id}", { params: { path: { id: target.id } }, body: { done } }),
     );
     if (!result.ok) {
-      setOperationError(failureMessage("タスクを完了に"));
+      setToggleError(failureMessage("タスクを完了に"));
       return;
     }
-    setOperationError(undefined);
+    setToggleError(undefined);
     if (result.data) {
       const updated = result.data;
       setTodos((prev) => prev.map((todo, i) => (i === index ? updated : todo)));
@@ -171,10 +180,10 @@ function SCR1Api() {
       client.DELETE("/todos/{id}", { params: { path: { id: target.id } } }),
     );
     if (!result.ok) {
-      setOperationError(failureMessage("タスクを削除"));
+      setDeleteError(failureMessage("タスクを削除"));
       return;
     }
-    setOperationError(undefined);
+    setDeleteError(undefined);
     setTodos((prev) => prev.filter((_, i) => i !== index));
   }
 
@@ -188,7 +197,8 @@ function SCR1Api() {
       onDelete={deleteTodo}
       listError={listError}
       addError={addError}
-      operationError={operationError}
+      toggleError={toggleError}
+      deleteError={deleteError}
     />
   );
 }
