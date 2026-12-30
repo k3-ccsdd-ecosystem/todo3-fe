@@ -42,6 +42,23 @@ describe("SCR-1 タスク一覧", () => {
     expect(screen.getByText("部屋を掃除する")).toBeDefined();
   });
 
+  it("US-2-AC3: タスク名が空のときは追加されず件数が変わらない", async () => {
+    render(<SCR1 />);
+    await selectState("タスクが 1 件ある");
+    await userEvent.type(screen.getByLabelText("タスク名"), "   ");
+    await userEvent.click(screen.getByRole("button", { name: "追加する" }));
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+  });
+
+  it("US-2-AC4: 前後に空白のあるタスク名は空白を除いて表示される", async () => {
+    render(<SCR1 />);
+    await selectState("タスクが 1 件も無い");
+    await userEvent.type(screen.getByLabelText("タスク名"), "  牛乳を買う  ");
+    await userEvent.click(screen.getByRole("button", { name: "追加する" }));
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(screen.getByText("牛乳を買う")).toBeDefined();
+  });
+
   it("US-3-AC1: 未完了のタスクを完了にすると完了の状態になる", async () => {
     render(<SCR1 />);
     await selectState("未完了のタスクが 1 件ある");
@@ -59,6 +76,21 @@ describe("SCR-1 タスク一覧", () => {
     await userEvent.click(first);
     expect(first.checked).toBe(true);
     expect(second.checked).toBe(false);
+  });
+
+  it("US-3-AC3: 完了にしたタスクを未完了に戻すと未完了の状態になる", async () => {
+    render(<SCR1 />);
+    await selectState("完了のタスクが 1 件ある");
+    const checkbox = screen.getByRole("checkbox", { name: "牛乳を買う" }) as HTMLInputElement;
+    expect(checkbox.checked).toBe(true);
+    await userEvent.click(checkbox);
+    expect(checkbox.checked).toBe(false);
+  });
+
+  it("状態ごとの見え方: タスク名（タスクが完了（todos[].done が true））", async () => {
+    render(<SCR1 />);
+    await selectState("完了のタスクが 1 件ある");
+    expect(screen.getByText("牛乳を買う").style.textDecoration).toBe("line-through");
   });
 
   it("US-4-AC1: タスクを削除すると一覧から消える", async () => {
