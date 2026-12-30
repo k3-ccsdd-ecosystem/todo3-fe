@@ -22,7 +22,10 @@ export function TodoItem({ todo, onToggleDone, onDelete }: Props) {
           checked={todo.done}
           onChange={(event) => onToggleDone(event.target.checked)}
         />
-        <span className={part("本文")} style={{ margin: 0 }}>
+        <span
+          className={part("本文")}
+          style={todo.done ? { margin: 0, textDecoration: "line-through" } : { margin: 0 }}
+        >
           {todo.todoTitle}
         </span>
       </label>
