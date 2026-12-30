@@ -4,13 +4,13 @@
 
 | 成果物 | パス | コミット |
 |---|---|---|
-| 6-1 入力記録 | `docs/06-integration/inputs.md` | bad58e0598d5127e14dedba06f2c046ecaf4925e |
-| 6-3 API の型 | `src/api/schema.d.ts` | bad58e0598d5127e14dedba06f2c046ecaf4925e |
-| 6-4 E2E 結果 | `docs/06-integration/e2e-results.md` | bad58e0598d5127e14dedba06f2c046ecaf4925e |
+| 6-1 入力記録 | `docs/06-integration/inputs.md` | 22c0b8beb3604ff58638246a0f394b5b5c1ae6aa |
+| 6-3 API の型 | `src/api/schema.d.ts` | 22c0b8beb3604ff58638246a0f394b5b5c1ae6aa |
+| 6-4 E2E 結果 | `docs/06-integration/e2e-results.md` | 22c0b8beb3604ff58638246a0f394b5b5c1ae6aa |
 
 ## 機械チェック結果
 
-- 実行日時: 2026-12-30T07:43:31.521Z
+- 実行日時: 2026-12-30T18:04:38.224Z
 - ツール: gate-checker 0.1.0
 - 結果: 合格
 - 生データ: `gates/gate-6.result.json`
@@ -28,15 +28,17 @@
 
 ### AI レビューの所見
 
-指摘なし。reviewer が段階 6 の成果物（6-1 入力記録、6-4 E2E 結果）と段階 6 で書いたコード（接続済み FE、E2E のステップの定義）を、構成規約・固定した openapi.yaml・画面仕様・モックデータ・ストーリーに照らしてレビューし、範囲内の指摘は無しと報告した。
+指摘なし。reviewer が段階 6 の成果物（6-1 入力記録、6-4 E2E 結果）と段階 6 で書いたコード（接続済み FE `src/screens/SCR-1.tsx`・`src/api/client.ts`・`src/api/schema.d.ts`、E2E のステップの定義 `e2e/steps/`）を、構成規約・固定した openapi.yaml（be のコミット e534425）・画面仕様・モックデータ・ストーリーに照らしてレビューし、段階 6 の成果物の範囲内の指摘は無しと報告した。
+
+reviewer が重大度「低」で挙げた 1 件は `src/components/TodoItem.tsx`（完了・未完了の両方で `margin: 0` を渡し、条件で変わるのは `textDecoration` だけ）についてだが、同ファイルは段階 6 で変えていない（`git diff --name-only origin/main...HEAD` が段階 6 で変えたコードを `src/api/schema.d.ts` だけと示す）段階 3 のコンポーネントで、GATE-6 の成果物の範囲外のため所見に載せない。
 
 ## 人の判定
 
-- 判定: Go
-- 判定者: kokko333
-- 日付: 2026-12-30
-- 条件: なし
-- 理由: 前回の No-Go の理由だった、契約の API-1 の一覧の並び順が、契約と BE に入り、FE の API の型も作り直した。固定した版の BE と FE で、MVP の全受け入れ条件の E2E 11 件が合格し、機械チェックが合格、AI レビューの指摘が無い。判定者 kokko333 が 2026-12-30 に事前に承認した範囲の判定を、Claude のセッションが判定者に代わって渡した
+- 判定: {{Go / 条件付き Go / 保留 / No-Go}}
+- 判定者: {{GitHub アカウント}}
+- 日付: {{YYYY-MM-DD}}
+- 条件: {{条件付き Go の条件、なければ「なし」}}
+- 理由: {{判定の理由}}
 
 ## 引き渡し物
 
