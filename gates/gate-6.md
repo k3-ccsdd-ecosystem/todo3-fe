@@ -4,22 +4,22 @@
 
 | 成果物 | パス | コミット |
 |---|---|---|
-| 6-1 入力記録 | `docs/06-integration/inputs.md` | 22c0b8beb3604ff58638246a0f394b5b5c1ae6aa |
-| 6-3 API の型 | `src/api/schema.d.ts` | 22c0b8beb3604ff58638246a0f394b5b5c1ae6aa |
-| 6-4 E2E 結果 | `docs/06-integration/e2e-results.md` | 22c0b8beb3604ff58638246a0f394b5b5c1ae6aa |
+| 6-1 入力記録 | `docs/06-integration/inputs.md` | 80a3ecd715eafdf6f1c70d0f980b9fa1d9609184 |
+| 6-3 接続済み FE（API の型） | `src/api/schema.d.ts` | 80a3ecd715eafdf6f1c70d0f980b9fa1d9609184 |
+| 6-4 E2E 結果 | `docs/06-integration/e2e-results.md` | 80a3ecd715eafdf6f1c70d0f980b9fa1d9609184 |
 
 ## 機械チェック結果
 
-- 実行日時: 2026-12-30T18:04:38.224Z
+- 実行日時: 2026-12-31T11:07:50.301Z
 - ツール: gate-checker 0.1.0
-- 結果: 合格
+- 結果: 不合格
 - 生データ: `gates/gate-6.result.json`
 
 | 検査 | 結果 | 指摘 |
 |---|---|---|
 | 3-2 入力記録 `docs/03-ui/inputs.md` | 合格 | なし |
 | 6-1 入力記録 `docs/06-integration/inputs.md` | 合格 | なし |
-| 6-3 API の型 `src/api/schema.d.ts` | 合格 | なし |
+| 6-3 API の型 `src/api/schema.d.ts` | 不合格 | `src/api/schema.d.ts:3` の生成元 `k3-ccsdd-ecosystem/todo3-be e534425673ad62c82bc6739c087b9304f4591728 docs/04-api/openapi.yaml` が、入力記録の「4-5 openapi.yaml」の行 `k3-ccsdd-ecosystem/todo3-be ad8f87de66e6f94caf8d63e8ccdaca087ee4d8ba docs/04-api/openapi.yaml` と違う。生成物を作り直す |
 | 6-4 E2E 結果 `docs/06-integration/e2e-results.md` | 合格 | なし |
 | ID の形式 | 合格 | なし |
 | ID の重複 | 合格 | なし |
@@ -28,17 +28,18 @@
 
 ### AI レビューの所見
 
-指摘なし。reviewer が段階 6 の成果物（6-1 入力記録、6-4 E2E 結果）と段階 6 で書いたコード（接続済み FE `src/screens/SCR-1.tsx`・`src/api/client.ts`・`src/api/schema.d.ts`、E2E のステップの定義 `e2e/steps/`）を、構成規約・固定した openapi.yaml（be のコミット e534425）・画面仕様・モックデータ・ストーリーに照らしてレビューし、段階 6 の成果物の範囲内の指摘は無しと報告した。
-
-reviewer が重大度「低」で挙げた 1 件は `src/components/TodoItem.tsx`（完了・未完了の両方で `margin: 0` を渡し、条件で変わるのは `textDecoration` だけ）についてだが、同ファイルは段階 6 で変えていない（`git diff --name-only origin/main...HEAD` が段階 6 で変えたコードを `src/api/schema.d.ts` だけと示す）段階 3 のコンポーネントで、GATE-6 の成果物の範囲外のため所見に載せない。
+- 重大度: 中
+- 場所: `src/api/schema.d.ts:3` と `docs/06-integration/inputs.md:7`
+- 反する規則か入力か次の段階への影響: 構成規約（ルートの `CLAUDE.md`）の「API の接続（段階 6）」の「生成物の元は、先頭のコメントの `生成元:` の行で確かめる（段階 6 の入力記録の 4-5 の行と同じなら作り直さない）」に反する。入力記録が更新された後に API の型が固定先から再生成されておらず、判定で「固定先の openapi.yaml から型が生成されているか」を見る材料を誤らせる
+- 場所で確かめた事実: `src/api/schema.d.ts:3` の生成元は `生成元: k3-ccsdd-ecosystem/todo3-be e534425673ad62c82bc6739c087b9304f4591728 docs/04-api/openapi.yaml`。入力記録 `docs/06-integration/inputs.md:7` の 4-5 openapi.yaml の固定先は `ad8f87de66e6f94caf8d63e8ccdaca087ee4d8ba`。両コミットは異なり、入力記録の更新履歴では `e534425673…` → `ad8f87de…` の更新（pull/26）が記録されている。すなわち入力記録が `ad8f87de` に更新された後、API の型が固定先から再生成されていない
 
 ## 人の判定
 
-- 判定: Go
-- 判定者: kokko333
-- 日付: 2026-12-31
-- 条件: なし
-- 理由: 再判定の契機は入力の更新（be の計装の依頼 https://github.com/k3-ccsdd-ecosystem/todo3-be/issues/21 の取り込みで、be の固定先が変わった）。fe は計装の依頼 #13 を取り込み、API の型を新しい be のコミットで作り直した。機械チェックは合格し、E2E は合格、AI レビューに指摘が無い。判定者 kokko333 が 2026-12-30 に事前に承認した範囲の判定を、Claude のセッションが判定者に代わって渡した。
+- 判定: {{Go / 条件付き Go / 保留 / No-Go}}
+- 判定者: {{GitHub アカウント}}
+- 日付: {{YYYY-MM-DD}}
+- 条件: {{条件付き Go の条件、なければ「なし」}}
+- 理由: {{判定の理由}}
 
 ## 引き渡し物
 
